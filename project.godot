@@ -39,6 +39,7 @@ environment/defaults/default_clear_color=Color(0.66, 0.69, 0.69, 1)
 
 openxr/enabled.android=true
 openxr/reference_space=2
+openxr/foveation_eye_tracked=false
 openxr/extensions/hand_tracking=true
 openxr/extensions/hand_tracking_unobstructed_data_source=true
 shaders/enabled=true

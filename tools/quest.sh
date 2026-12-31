@@ -29,6 +29,11 @@ tools="$ANDROID_HOME/build-tools/36.1.0"
 grep -F "package: name='com.permabulk.stillhours'" build/badging.txt
 grep -F 'android.hardware.vr.headtracking' build/badging.txt
 grep -F 'oculus.software.handtracking' build/badging.txt
+grep -F "com.oculus.permission.HAND_TRACKING" build/badging.txt
+if grep -qF "com.oculus.permission.EYE_TRACKING" build/badging.txt; then
+    echo "Unexpected eye-tracking permission" >&2
+    exit 1
+fi
 unzip -Z1 "$apk" > build/files.txt
 grep -E '^lib/arm64-v8a/lib(godotopenxrvendors|godot_android)\.so$' build/files.txt
 grep -q '^lib/arm64-v8a/libgodotopenxrvendors.so$' build/files.txt

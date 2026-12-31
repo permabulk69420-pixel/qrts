@@ -73,6 +73,7 @@ func check_rooms() -> void:
         check(previous.get_ref() == null,"Balcony scene still active")
         check(not game.outside and game.walker.is_on_floor(),"Re-entry must be supported")
     check_palm()
+    check_controls()
     await check_xr_crossing()
     print("%d checks, %d failures" % [checks,errors])
     quit(1 if errors else 0)
@@ -135,3 +136,57 @@ func check_xr_crossing() -> void:
     XRServer.remove_tracker(controller)
     await create_timer(.92).timeout
     check(not game.outside and not game.changing,"Controller should return to apartment")
+
+func set_sample(hand: XRHandTracker, joint: int, pos: Vector3) -> void:
+    hand.set_hand_joint_transform(joint,Transform3D(Basis.IDENTITY,pos))
+    hand.set_hand_joint_flags(joint,XRHandTracker.HAND_JOINT_FLAG_POSITION_VALID | XRHandTracker.HAND_JOINT_FLAG_POSITION_TRACKED)
+
+func check_controls() -> void:
+    var rig = preload("res://scripts/xr_walk.gd").new()
+    root.add_child(rig)
+    check(rig.turn_angle(.15, .04) == 0., "Turn stick centre must be quiet")
+    check(absf(rig.turn_angle(.5, .01)) < absf(rig.turn_angle(1., .01)), "Analog turn speed")
+    for hz in [60,72,90,120]:
+        var step: float = rig.turn_angle(1., 1. / hz)
+        check(step < 0 and is_equal_approx(step*hz,-deg_to_rad(100.)), "Frame-independent continuous yaw")
+    var hand := XRHandTracker.new()
+    hand.has_tracking_data = true
+    var thumb := XRHandTracker.HAND_JOINT_THUMB_TIP
+    var index := XRHandTracker.HAND_JOINT_INDEX_FINGER_TIP
+    var base := Vector3(-.22,1.2,-.36)
+    set_sample(hand,thumb,base)
+    set_sample(hand,index,base + .065 * Vector3.RIGHT)
+    check(rig.pinch_stick(hand) == Vector2.ZERO,"Open hand cannot walk")
+    set_sample(hand,index,base + .01 * Vector3.RIGHT)
+    check(rig.pinch_stick(hand) == Vector2.ZERO,"Pinch alone cannot walk")
+    set_sample(hand,index,base + .01 * Vector3.RIGHT + .14 * Vector3.FORWARD)
+    set_sample(hand,thumb,base + .14 * Vector3.FORWARD)
+    check(rig.pinch_stick(hand).y > .7,"Pushing the pinch forward must move")
+    hand.has_tracking_data = false
+    check(rig.pinch_stick(hand) == Vector2.ZERO,"Dropout must stop walking")
+    hand.has_tracking_data = true
+    check(rig.pinch_stick(hand) == Vector2.ZERO,"A held pinch cannot restart after loss of tracking")
+    set_sample(hand,index,base + .1 * Vector3.RIGHT)
+    check(rig.pinch_stick(hand) == Vector2.ZERO,"Release must stop walking")
+    for i in 2:
+        var model = rig.hands[i]
+        var wrist := Vector3(.25*i,1.25,-.28)
+        var pose := Basis.from_euler(Vector3(.22,-.33,.85))
+        var fingers := XRHandTracker.new()
+        fingers.has_tracking_data = true
+        set_sample(fingers, XRHandTracker.HAND_JOINT_WRIST,wrist)
+        for j in model.joints:
+            var next: int = model.skeleton.get_bone_children(j.bone)[0]
+            set_sample(fingers,j.xr_id,wrist + pose * model.skeleton.get_bone_global_pose(j.bone).origin)
+            set_sample(fingers,j.xr_id+1,wrist + pose * model.skeleton.get_bone_global_pose(next).origin)
+        check(model.follow_joints(fingers) and model.visible, "Both optical hands must be visible")
+        var target := fingers.get_hand_joint_transform(index).origin
+        check(model.index_tip().distance_to(target)<.001,"Tracked index tip should align with rig")
+        var distal := fingers.get_hand_joint_transform(index-1).origin
+        var bent := distal + pose * Vector3.DOWN * target.distance_to(distal)
+        set_sample(fingers,index,bent)
+        model.follow_joints(fingers)
+        check(model.index_tip().distance_to(bent)<.001, "Tracked distal joint must flex independently")
+        model.follow_controller(rig.grips[i], .01)
+        check(not model.visible, "Untracked hands should disappear")
+    rig.free()

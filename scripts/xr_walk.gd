@@ -16,6 +16,8 @@ var screen := StandardMaterial3D.new()
 var title := Label3D.new()
 var latched := false
 var aligned := false
+var pinch_origin := Vector3.INF
+var pinch_ready := false
 
 func _ready() -> void:
     add_child(head)
@@ -54,6 +56,9 @@ func fade(amount: float, text: String) -> void:
     screen.albedo_color = Color(0.014, 0.014, 0.013, amount)
     title.visible = amount > 0.96
     title.text = text
+    if amount > 0.:
+        pinch_origin = Vector3.INF
+        pinch_ready = false
 
 func sample_hand(index: int) -> Vector3:
     var hand := XRServer.get_tracker("/user/hand_tracker/" + SIDES[index]) as XRHandTracker
@@ -102,9 +107,43 @@ func turn_angle(axis: float, delta: float) -> float:
 func reset_tracking_offset() -> void:
     position = -Vector3(head.position.x, 0, head.position.z)
 
+# A deliberate left pinch sets a floating thumbstick centre. Measure from
+# the head to ignore walking around the play space while the fingers touch.
+func pinch_stick(hand: XRHandTracker) -> Vector2:
+    var thumb := XRHandTracker.HAND_JOINT_THUMB_TIP
+    var index := XRHandTracker.HAND_JOINT_INDEX_FINGER_TIP
+    if (not hand or not hand.has_tracking_data
+        or hand.hand_tracking_source == XRHandTracker.HAND_TRACKING_SOURCE_CONTROLLER
+        or not (hand.get_hand_joint_flags(thumb) & XRHandTracker.HAND_JOINT_FLAG_POSITION_TRACKED)
+        or not (hand.get_hand_joint_flags(index) & XRHandTracker.HAND_JOINT_FLAG_POSITION_TRACKED)):
+        pinch_origin = Vector3.INF
+        pinch_ready = false
+        return Vector2.ZERO
+    var a := hand.get_hand_joint_transform(thumb).origin
+    var b := hand.get_hand_joint_transform(index).origin
+    var gap := a.distance_to(b)
+    if gap > .036:
+        pinch_ready = true
+        pinch_origin = Vector3.INF
+        return Vector2.ZERO
+    var point := XRServer.get_reference_frame() * ((a + b) * .5) - head.position
+    if not pinch_origin.is_finite():
+        if gap < .021 and pinch_ready:
+            pinch_origin = point
+            pinch_ready = false
+        return Vector2.ZERO
+    var movement := point - pinch_origin
+    var forward := -head.basis.z
+    forward.y = 0.
+    forward = forward.normalized()
+    var stick := Vector2(movement.dot(forward.cross(Vector3.UP)), movement.dot(forward))
+    return stick.limit_length(.17) / .17
+
 func move_walker(body: CharacterBody3D, speed: float, delta: float) -> void:
     var tracker := XRServer.get_tracker(&"head") as XRPositionalTracker
-    if tracker and not tracker.has_pose(&"default"):
+    if tracker and (not tracker.has_pose(&"default") or not tracker.get_pose(&"default").has_tracking_data):
+        pinch_origin = Vector3.INF
+        pinch_ready = false
         aligned = false
         return
     if not aligned:
@@ -118,6 +157,14 @@ func move_walker(body: CharacterBody3D, speed: float, delta: float) -> void:
     var turn := grips[1].get_vector2(&"primary").x
     body.rotate_y(turn_angle(turn, delta))
     var stick := grips[0].get_vector2(&"primary")
+    var left := XRServer.get_tracker("/user/hand_tracker/left") as XRHandTracker
+    var optical := left and left.has_tracking_data and left.hand_tracking_source == XRHandTracker.HAND_TRACKING_SOURCE_UNOBSTRUCTED
+    if grips[0].get_has_tracking_data() and not optical:
+        pinch_origin = Vector3.INF
+        pinch_ready = false
+    else:
+        stick = pinch_stick(left)
+        speed *= .7
     var forward := -head.global_basis.z
     forward.y = 0.0
     forward = forward.normalized()

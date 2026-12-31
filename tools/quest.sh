@@ -32,5 +32,6 @@ grep -F 'oculus.software.handtracking' build/badging.txt
 unzip -Z1 "$apk" > build/files.txt
 grep -E '^lib/arm64-v8a/lib(godotopenxrvendors|godot_android)\.so$' build/files.txt
 grep -q '^lib/arm64-v8a/libgodotopenxrvendors.so$' build/files.txt
+grep -q '^lib/arm64-v8a/libopenxr_loader.so$' build/files.txt
 grep -q '^lib/arm64-v8a/libgodot_android.so$' build/files.txt
 sha256sum "$apk"

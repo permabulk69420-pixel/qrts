@@ -11,6 +11,7 @@ config_version=5
 [application]
 
 config/name="Still Hours"
+config/icon="res://art/still_hours.svg"
 config/version="0.1.0"
 boot_splash/show_image=false
 boot_splash/bg_color=Color(0.01, 0.01, 0.01, 1)
@@ -39,4 +40,5 @@ environment/defaults/default_clear_color=Color(0.66, 0.69, 0.69, 1)
 openxr/enabled.android=true
 openxr/reference_space=2
 openxr/extensions/hand_tracking=true
+openxr/extensions/hand_tracking_unobstructed_data_source=true
 shaders/enabled=true

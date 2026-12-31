@@ -5,7 +5,8 @@ A furnished one-bedroom apartment set in October 1993. Open `project.godot` in *
 ## Walkthrough
 
 - **Desktop** — Walk with WASD and look with the mouse. Esc releases the cursor. Click to recapture. Approach the frosted glass within 90 cm, face it and press **E** or left-click.
-- **OpenXR** — With an initialized runtime, walk with the left stick and turn smoothly with the right (up to 100°/s). The trigger bends the index and the grip closes the remaining fingers. Controller-free tracking uses physical steps, wrist movement and individual finger joints. Touch the glass to cross. Withdraw your hand before touching again.
+- **OpenXR** — With an initialized runtime, walk with the left stick and turn smoothly with the right (up to 100°/s). The trigger bends the index and the grip closes the remaining fingers. Touch the glass with a hand to cross.
+- **Hand tracking** — Walk and turn physically, or pinch your left thumb and index together and move that hand horizontally in the direction you want to walk. The pinch starts at rest. Release to stop. A tracking loss also stops movement. Open your fingers before starting again. Touch the glass with your palm or index finger.
 - **Balcony** — The glass stays shut. A short black loading screen covers the scene change. Turn around and touch the glass again to return. The bedroom window faces east and the balcony faces north.
 - **Other objects** — The furniture, clocks, television and bathroom mirror are static. The internal doors stay open and the front door stays locked.
 

@@ -1,0 +1,16 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://materials/interior.gdshader" id="1_j7ae5"]
+[ext_resource type="Texture2D" path="res://art/paper.jpg" id="2_0yuhi"]
+[ext_resource type="Texture2D" path="res://art/irradiance.png" id="3_avfbc"]
+[ext_resource type="Texture2D" path="res://art/paper_nr.jpg" id="4_e17sh"]
+
+[resource]
+resource_name = "paper"
+render_priority = 0
+shader = ExtResource("1_j7ae5")
+shader_parameter/albedo = ExtResource("2_0yuhi")
+shader_parameter/normal_roughness = ExtResource("4_e17sh")
+shader_parameter/light_atlas = ExtResource("3_avfbc")
+shader_parameter/sheen = 0.035
+shader_parameter/bump = null

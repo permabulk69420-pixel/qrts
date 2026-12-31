@@ -1,0 +1,16 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://materials/interior.gdshader" id="1_f3mwy"]
+[ext_resource type="Texture2D" path="res://art/carpet.jpg" id="2_acayv"]
+[ext_resource type="Texture2D" path="res://art/irradiance.png" id="3_oc16r"]
+[ext_resource type="Texture2D" path="res://art/carpet_nr.jpg" id="4_ln7jm"]
+
+[resource]
+resource_name = "carpet"
+render_priority = 0
+shader = ExtResource("1_f3mwy")
+shader_parameter/albedo = ExtResource("2_acayv")
+shader_parameter/normal_roughness = ExtResource("4_ln7jm")
+shader_parameter/light_atlas = ExtResource("3_oc16r")
+shader_parameter/sheen = 0.035
+shader_parameter/bump = null

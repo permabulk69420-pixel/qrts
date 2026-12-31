@@ -1,0 +1,165 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://geometry/LoungeProps.res" id="1_k0xlv"]
+[ext_resource type="ArrayMesh" path="res://geometry/BedroomProps.res" id="2_dh8sm"]
+[ext_resource type="ArrayMesh" path="res://geometry/KitchenProps.res" id="3_upk6m"]
+[ext_resource type="ArrayMesh" path="res://geometry/WashroomProps.res" id="4_sugg3"]
+[ext_resource type="ArrayMesh" path="res://geometry/HallProps.res" id="5_161hf"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_oa2mr"]
+size = Vector3(0.95, 0.87, 2.3)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ngo83"]
+size = Vector3(0.51, 0.56, 0.49)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_bew5f"]
+size = Vector3(0.682, 0.424, 1.18)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_kghvc"]
+size = Vector3(0.69, 0.62, 1.67)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_cl4yy"]
+size = Vector3(1.125, 0.771, 0.323)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_lgncd"]
+size = Vector3(1.726, 0.62, 2.158)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_axdrx"]
+size = Vector3(0.542, 0.59, 0.513)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_adld2"]
+size = Vector3(0.542, 0.59, 0.513)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_lvwb8"]
+size = Vector3(1.782, 2.075, 0.563)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_86qb4"]
+size = Vector3(0.658, 0.93, 2.78)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_2854e"]
+size = Vector3(1.703, 0.91, 0.653)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_1vehp"]
+size = Vector3(0.71, 1.802, 0.73)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_tbjfm"]
+size = Vector3(0.855, 0.763, 0.721)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_4eyut"]
+size = Vector3(0.375, 0.79, 0.416)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_68vwh"]
+size = Vector3(0.816, 0.57, 1.883)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_e65tp"]
+size = Vector3(0.476, 0.852, 0.816)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_1ntiv"]
+size = Vector3(1.08, 0.88, 0.573)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_pg4pa"]
+size = Vector3(0.314, 0.52, 0.737)
+
+[node name="Furniture" type="Node3D" unique_id=1911297500]
+
+[node name="LoungeProps" type="MeshInstance3D" parent="." unique_id=689295403]
+cast_shadow = 0
+mesh = ExtResource("1_k0xlv")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="LoungeProps" unique_id=133352558]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="LoungeProps/StaticBody3D" unique_id=1509367128]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.54, 0.435, 2.02)
+shape = SubResource("BoxShape3D_oa2mr")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="LoungeProps/StaticBody3D" unique_id=1971369231]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.52, 0.28, 0.43)
+shape = SubResource("BoxShape3D_ngo83")
+
+[node name="CollisionShape3D3" type="CollisionShape3D" parent="LoungeProps/StaticBody3D" unique_id=416164259]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.85, 0.212, 2.105)
+shape = SubResource("BoxShape3D_bew5f")
+
+[node name="CollisionShape3D4" type="CollisionShape3D" parent="LoungeProps/StaticBody3D" unique_id=835829947]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.265, 0.31, 1.74)
+shape = SubResource("BoxShape3D_kghvc")
+
+[node name="CollisionShape3D5" type="CollisionShape3D" parent="LoungeProps/StaticBody3D" unique_id=1744911751]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.462, 0.3855, 3.974)
+shape = SubResource("BoxShape3D_cl4yy")
+
+[node name="BedroomProps" type="MeshInstance3D" parent="." unique_id=228667829]
+cast_shadow = 0
+mesh = ExtResource("2_dh8sm")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="BedroomProps" unique_id=1487754924]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="BedroomProps/StaticBody3D" unique_id=1612889258]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.426, 0.31, 1.199)
+shape = SubResource("BoxShape3D_lgncd")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="BedroomProps/StaticBody3D" unique_id=1519460853]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.188, 0.295, 0.411)
+shape = SubResource("BoxShape3D_axdrx")
+
+[node name="CollisionShape3D3" type="CollisionShape3D" parent="BedroomProps/StaticBody3D" unique_id=256307087]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.732, 0.295, 0.411)
+shape = SubResource("BoxShape3D_adld2")
+
+[node name="CollisionShape3D4" type="CollisionShape3D" parent="BedroomProps/StaticBody3D" unique_id=1501146398]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.211, 1.0375, 3.838)
+shape = SubResource("BoxShape3D_lvwb8")
+
+[node name="KitchenProps" type="MeshInstance3D" parent="." unique_id=1463389207]
+cast_shadow = 0
+mesh = ExtResource("3_upk6m")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="KitchenProps" unique_id=1309484309]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="KitchenProps/StaticBody3D" unique_id=431723772]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.341, 0.465, 5.755)
+shape = SubResource("BoxShape3D_86qb4")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="KitchenProps/StaticBody3D" unique_id=339151502]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.51, 0.455, 6.864)
+shape = SubResource("BoxShape3D_2854e")
+
+[node name="CollisionShape3D3" type="CollisionShape3D" parent="KitchenProps/StaticBody3D" unique_id=369120954]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.739, 0.901, 6.783)
+shape = SubResource("BoxShape3D_1vehp")
+
+[node name="CollisionShape3D4" type="CollisionShape3D" parent="KitchenProps/StaticBody3D" unique_id=596395634]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.63, 0.3815, 4.737)
+shape = SubResource("BoxShape3D_tbjfm")
+
+[node name="CollisionShape3D5" type="CollisionShape3D" parent="KitchenProps/StaticBody3D" unique_id=504352223]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.976, 0.395, 4.824)
+shape = SubResource("BoxShape3D_4eyut")
+
+[node name="WashroomProps" type="MeshInstance3D" parent="." unique_id=1803072418]
+cast_shadow = 0
+mesh = ExtResource("4_sugg3")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="WashroomProps" unique_id=1166893967]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="WashroomProps/StaticBody3D" unique_id=35132630]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.717, 0.285, 5.34)
+shape = SubResource("BoxShape3D_68vwh")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="WashroomProps/StaticBody3D" unique_id=1642169897]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.659, 0.426, 4.799)
+shape = SubResource("BoxShape3D_e65tp")
+
+[node name="CollisionShape3D3" type="CollisionShape3D" parent="WashroomProps/StaticBody3D" unique_id=1907494640]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.066, 0.44, 6.835)
+shape = SubResource("BoxShape3D_1ntiv")
+
+[node name="HallProps" type="MeshInstance3D" parent="." unique_id=2055790087]
+cast_shadow = 0
+mesh = ExtResource("5_161hf")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="HallProps" unique_id=184497381]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="HallProps/StaticBody3D" unique_id=1288434170]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.428, 0.26, 6.731)
+shape = SubResource("BoxShape3D_pg4pa")

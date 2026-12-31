@@ -1,0 +1,16 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://materials/interior.gdshader" id="1_5opnr"]
+[ext_resource type="Texture2D" path="res://art/iron.jpg" id="2_x8mcl"]
+[ext_resource type="Texture2D" path="res://art/irradiance.png" id="3_gfvdb"]
+[ext_resource type="Texture2D" path="res://art/iron_nr.jpg" id="4_gv8fp"]
+
+[resource]
+resource_name = "iron"
+render_priority = 0
+shader = ExtResource("1_5opnr")
+shader_parameter/albedo = ExtResource("2_x8mcl")
+shader_parameter/normal_roughness = ExtResource("4_gv8fp")
+shader_parameter/light_atlas = ExtResource("3_gfvdb")
+shader_parameter/sheen = 0.56
+shader_parameter/bump = null

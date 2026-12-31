@@ -1,0 +1,87 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://geometry/Balcony.res" id="1_6ngso"]
+[ext_resource type="ArrayMesh" path="res://geometry/Slider.res" id="2_eydx6"]
+[ext_resource type="ArrayMesh" path="res://geometry/BalconyReturn.res" id="3_srgyy"]
+[ext_resource type="ArrayMesh" path="res://geometry/Courtyard.res" id="4_i56gf"]
+[ext_resource type="ArrayMesh" path="res://geometry/NorthCourt.res" id="5_iuwhd"]
+[ext_resource type="ArrayMesh" path="res://geometry/BalconySides.res" id="6_qnn56"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_dl05h"]
+size = Vector3(4.74, 0.169, 1.54)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_oiq0a"]
+size = Vector3(0.095, 1.05, 1.53)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_3qv0a"]
+size = Vector3(0.095, 1.05, 1.53)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_r30qh"]
+size = Vector3(4.6, 1.46, 0.12)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_8u4yf"]
+size = Vector3(1.15, 2.85, 0.14)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_pbs5l"]
+size = Vector3(1.1, 2.85, 0.14)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_h5ofn"]
+size = Vector3(2.64, 2.5, 0.14)
+
+[node name="Balcony" type="Node3D" unique_id=268761857]
+
+[node name="Balcony" type="MeshInstance3D" parent="." unique_id=1712029711]
+cast_shadow = 0
+mesh = ExtResource("1_6ngso")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Balcony" unique_id=1891121553]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Balcony/StaticBody3D" unique_id=496585496]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.34, -0.0845, -0.9)
+shape = SubResource("BoxShape3D_dl05h")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="Balcony/StaticBody3D" unique_id=949979711]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.02, 0.525, -0.905)
+shape = SubResource("BoxShape3D_oiq0a")
+
+[node name="CollisionShape3D3" type="CollisionShape3D" parent="Balcony/StaticBody3D" unique_id=153880215]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.66, 0.525, -0.905)
+shape = SubResource("BoxShape3D_3qv0a")
+
+[node name="CollisionShape3D4" type="CollisionShape3D" parent="Balcony/StaticBody3D" unique_id=927079103]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.34, 0.73, -1.61)
+shape = SubResource("BoxShape3D_r30qh")
+
+[node name="Slider" type="MeshInstance3D" parent="." unique_id=2131134565]
+cast_shadow = 0
+mesh = ExtResource("2_eydx6")
+
+[node name="BalconyReturn" type="MeshInstance3D" parent="." unique_id=176242568]
+cast_shadow = 0
+mesh = ExtResource("3_srgyy")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="BalconyReturn" unique_id=206441413]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="BalconyReturn/StaticBody3D" unique_id=1424820333]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.445, 1.425, -0.07)
+shape = SubResource("BoxShape3D_8u4yf")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="BalconyReturn/StaticBody3D" unique_id=1154731652]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.21, 1.425, -0.07)
+shape = SubResource("BoxShape3D_pbs5l")
+
+[node name="CollisionShape3D3" type="CollisionShape3D" parent="BalconyReturn/StaticBody3D" unique_id=98178874]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.34, 1.25, -0.07)
+shape = SubResource("BoxShape3D_h5ofn")
+
+[node name="Courtyard" type="MeshInstance3D" parent="." unique_id=173378674]
+cast_shadow = 0
+mesh = ExtResource("4_i56gf")
+
+[node name="NorthCourt" type="MeshInstance3D" parent="." unique_id=21280838]
+cast_shadow = 0
+mesh = ExtResource("5_iuwhd")
+
+[node name="BalconySides" type="MeshInstance3D" parent="." unique_id=1842561440]
+cast_shadow = 0
+mesh = ExtResource("6_qnn56")

@@ -1,0 +1,16 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://materials/interior.gdshader" id="1_ws6qe"]
+[ext_resource type="Texture2D" path="res://art/oak.jpg" id="2_qkjac"]
+[ext_resource type="Texture2D" path="res://art/irradiance.png" id="3_7p6pq"]
+[ext_resource type="Texture2D" path="res://art/oak_nr.jpg" id="4_okiej"]
+
+[resource]
+resource_name = "oak"
+render_priority = 0
+shader = ExtResource("1_ws6qe")
+shader_parameter/albedo = ExtResource("2_qkjac")
+shader_parameter/normal_roughness = ExtResource("4_okiej")
+shader_parameter/light_atlas = ExtResource("3_7p6pq")
+shader_parameter/sheen = 0.17
+shader_parameter/bump = null

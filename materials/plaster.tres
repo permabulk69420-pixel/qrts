@@ -1,0 +1,16 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://materials/interior.gdshader" id="1_7qi1n"]
+[ext_resource type="Texture2D" path="res://art/plaster.jpg" id="2_2pyxv"]
+[ext_resource type="Texture2D" path="res://art/irradiance.png" id="3_esa83"]
+[ext_resource type="Texture2D" path="res://art/plaster_nr.jpg" id="4_t6jkd"]
+
+[resource]
+resource_name = "plaster"
+render_priority = 0
+shader = ExtResource("1_7qi1n")
+shader_parameter/albedo = ExtResource("2_2pyxv")
+shader_parameter/normal_roughness = ExtResource("4_t6jkd")
+shader_parameter/light_atlas = ExtResource("3_esa83")
+shader_parameter/sheen = 0.04
+shader_parameter/bump = null

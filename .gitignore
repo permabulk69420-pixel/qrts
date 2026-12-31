@@ -1,0 +1,12 @@
+.godot/
+__pycache__/
+*.tmp
+*.blend1
+.ruff_cache/
+/build/
+/android/
+/addons/godotopenxrvendors/
+*.keystore
+*.jks
+*.apk
+*.idsig

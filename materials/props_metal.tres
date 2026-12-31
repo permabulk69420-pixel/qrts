@@ -1,0 +1,15 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://materials/props.gdshader" id="1_rjmvk"]
+[ext_resource type="Texture2D" path="res://art/enamel.jpg" id="2_7gp60"]
+
+[resource]
+resource_name = "props_metal"
+render_priority = 0
+shader = ExtResource("1_rjmvk")
+shader_parameter/finish = ExtResource("2_7gp60")
+shader_parameter/gain = 1.415
+shader_parameter/shine = 0.64
+shader_parameter/gloss = 36.0
+shader_parameter/crt = false
+shader_parameter/emissive = false

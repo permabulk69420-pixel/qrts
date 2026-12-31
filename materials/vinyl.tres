@@ -1,0 +1,16 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://materials/interior.gdshader" id="1_3ccni"]
+[ext_resource type="Texture2D" path="res://art/vinyl.jpg" id="2_vc51q"]
+[ext_resource type="Texture2D" path="res://art/irradiance.png" id="3_n1f74"]
+[ext_resource type="Texture2D" path="res://art/vinyl_nr.jpg" id="4_0qyhn"]
+
+[resource]
+resource_name = "vinyl"
+render_priority = 0
+shader = ExtResource("1_3ccni")
+shader_parameter/albedo = ExtResource("2_vc51q")
+shader_parameter/normal_roughness = ExtResource("4_0qyhn")
+shader_parameter/light_atlas = ExtResource("3_n1f74")
+shader_parameter/sheen = 0.31
+shader_parameter/bump = null

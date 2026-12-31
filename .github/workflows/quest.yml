@@ -1,0 +1,78 @@
+name: Still Hours Quest APK
+
+on:
+  push:
+    branches: [main, quest-apk]
+    paths-ignore: ["**.md"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: quest-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      GODOT: 4.7.2
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 21
+      - uses: actions/cache@v6
+        with:
+          path: ~/godot
+          key: linux-android-${{ env.GODOT }}-1
+      - name: Install Godot and Android templates
+        run: |
+          set -euo pipefail
+          mkdir -p ~/godot ~/bin ~/.local/share/godot/export_templates ~/.config/godot
+          cd ~/godot
+          app="Godot_v$GODOT-stable_linux.x86_64"
+          templates="Godot_v$GODOT-stable_export_templates.tpz"
+          if [[ ! -x "$app" || ! -f templates/android_source.zip ]]; then
+            for file in "$app.zip" "$templates" SHA512-SUMS.txt; do
+              curl -fsSLO --retry 3 "https://github.com/godotengine/godot/releases/download/$GODOT-stable/$file"
+            done
+            grep -F -e "  $app.zip" -e "  $templates" SHA512-SUMS.txt | sha512sum -c -
+            unzip -qo "$app.zip"
+            unzip -qo "$templates" "templates/android*" templates/version.txt
+            rm "$app.zip" "$templates"
+          fi
+          ln -sf ~/godot/"$app" ~/bin/godot
+          ln -sfn ~/godot/templates ~/.local/share/godot/export_templates/"$GODOT.stable"
+          echo "$HOME/bin" >> "$GITHUB_PATH"
+          cat > ~/.config/godot/editor_settings-${GODOT%.*}.tres <<EOF
+          [gd_resource type="EditorSettings" format=3]
+
+          [resource]
+          export/android/java_sdk_path = "$JAVA_HOME"
+          export/android/android_sdk_path = "$ANDROID_HOME"
+          EOF
+      - name: Install Android SDK packages
+        run: |
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-36" "build-tools;36.1.0"
+      - name: Test, sign and verify
+        env:
+          TEST_KEY: ${{ secrets.QUEST_TEST_KEY_BASE64 }}
+        run: |
+          if [[ -n "$TEST_KEY" ]]; then
+            mkdir -p ~/.local/share/still-hours
+            printf '%s' "$TEST_KEY" | base64 -d > ~/.local/share/still-hours/quest-test.keystore
+          fi
+          unset TEST_KEY
+          bash tools/quest.sh
+      - uses: actions/upload-artifact@v7
+        with:
+          path: build/StillHours.apk
+          archive: false
+          retention-days: 30
+          if-no-files-found: error

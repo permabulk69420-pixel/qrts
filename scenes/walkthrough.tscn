@@ -1,0 +1,68 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/walkthrough.gd" id="1_walk"]
+
+[sub_resource type="Environment" id="Sky"]
+background_mode = 1
+background_color = Color(0.84, 0.86, 0.85, 1)
+
+[sub_resource type="CapsuleShape3D" id="Capsule"]
+radius = 0.22
+height = 1.75
+
+[sub_resource type="LabelSettings" id="Type"]
+font_size = 18
+font_color = Color(0.93, 0.913, 0.824, 1)
+shadow_color = Color(0, 0, 0, 1)
+shadow_size = 4
+shadow_offset = Vector2(1, 2)
+
+[node name="Walkthrough" type="Node3D"]
+script = ExtResource("1_walk")
+
+[node name="World" type="WorldEnvironment" parent="."]
+environment = SubResource("Sky")
+
+[node name="Walker" type="CharacterBody3D" parent="."]
+position = Vector3(3.94, 0.01, 6.68)
+floor_snap_length = 0.15
+
+[node name="Shape" type="CollisionShape3D" parent="Walker"]
+position = Vector3(0, 0.875, 0)
+shape = SubResource("Capsule")
+
+[node name="Eyes" type="Camera3D" parent="Walker"]
+position = Vector3(0, 1.61, 0)
+rotation_degrees = Vector3(-6, 0, 0)
+near = 0.035
+far = 80.0
+fov = 72.0
+current = true
+
+[node name="Overlay" type="CanvasLayer" parent="."]
+
+[node name="Hint" type="Label" parent="Overlay"]
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -96.0
+offset_bottom = -46.0
+label_settings = SubResource("Type")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Fade" type="ColorRect" parent="Overlay"]
+modulate = Color(1, 1, 1, 0)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.014, 0.014, 0.013, 1)
+
+[node name="Loading" type="Label" parent="Overlay/Fade"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+label_settings = SubResource("Type")
+horizontal_alignment = 1
+vertical_alignment = 1

@@ -1,0 +1,15 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://materials/props.gdshader" id="1_cimcp"]
+[ext_resource type="Texture2D" path="res://art/enamel.jpg" id="2_7agty"]
+
+[resource]
+resource_name = "props_screen"
+render_priority = 0
+shader = ExtResource("1_cimcp")
+shader_parameter/finish = ExtResource("2_7agty")
+shader_parameter/gain = 1.415
+shader_parameter/shine = 0.39
+shader_parameter/gloss = 11.0
+shader_parameter/crt = true
+shader_parameter/emissive = false

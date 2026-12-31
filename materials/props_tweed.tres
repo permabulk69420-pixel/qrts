@@ -1,0 +1,15 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://materials/props.gdshader" id="1_5vx41"]
+[ext_resource type="Texture2D" path="res://art/tweed.jpg" id="2_apyet"]
+
+[resource]
+resource_name = "props_tweed"
+render_priority = 0
+shader = ExtResource("1_5vx41")
+shader_parameter/finish = ExtResource("2_apyet")
+shader_parameter/gain = 1.415
+shader_parameter/shine = 0.03
+shader_parameter/gloss = 11.0
+shader_parameter/crt = false
+shader_parameter/emissive = false

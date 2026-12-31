@@ -1,0 +1,16 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://materials/interior.gdshader" id="1_hdt4b"]
+[ext_resource type="Texture2D" path="res://art/boards.jpg" id="2_fqlrb"]
+[ext_resource type="Texture2D" path="res://art/irradiance.png" id="3_7tq4x"]
+[ext_resource type="Texture2D" path="res://art/boards_nr.jpg" id="4_bhq3a"]
+
+[resource]
+resource_name = "boards"
+render_priority = 0
+shader = ExtResource("1_hdt4b")
+shader_parameter/albedo = ExtResource("2_fqlrb")
+shader_parameter/normal_roughness = ExtResource("4_bhq3a")
+shader_parameter/light_atlas = ExtResource("3_7tq4x")
+shader_parameter/sheen = 0.22
+shader_parameter/bump = null

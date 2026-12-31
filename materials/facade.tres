@@ -1,0 +1,10 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://materials/facade.gdshader" id="1_fik5m"]
+[ext_resource type="Texture2D" path="res://art/plaster.jpg" id="2_f5hra"]
+
+[resource]
+resource_name = "facade"
+render_priority = 0
+shader = ExtResource("1_fik5m")
+shader_parameter/weather = ExtResource("2_f5hra")

@@ -1,0 +1,15 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://materials/props.gdshader" id="1_sp48q"]
+[ext_resource type="Texture2D" path="res://art/oak.jpg" id="2_7ab5s"]
+
+[resource]
+resource_name = "props_oak"
+render_priority = 0
+shader = ExtResource("1_sp48q")
+shader_parameter/finish = ExtResource("2_7ab5s")
+shader_parameter/gain = 1.415
+shader_parameter/shine = 0.1
+shader_parameter/gloss = 11.0
+shader_parameter/crt = false
+shader_parameter/emissive = false

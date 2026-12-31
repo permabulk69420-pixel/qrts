@@ -1,0 +1,16 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://materials/interior.gdshader" id="1_si0e5"]
+[ext_resource type="Texture2D" path="res://art/tile.jpg" id="2_uxaco"]
+[ext_resource type="Texture2D" path="res://art/irradiance.png" id="3_uimlp"]
+[ext_resource type="Texture2D" path="res://art/tile_nr.jpg" id="4_si88u"]
+
+[resource]
+resource_name = "tile"
+render_priority = 0
+shader = ExtResource("1_si0e5")
+shader_parameter/albedo = ExtResource("2_uxaco")
+shader_parameter/normal_roughness = ExtResource("4_si88u")
+shader_parameter/light_atlas = ExtResource("3_uimlp")
+shader_parameter/sheen = 0.39
+shader_parameter/bump = null

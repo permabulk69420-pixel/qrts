@@ -74,10 +74,10 @@ def finish(s):
     mat.use_nodes = True
     bs = mat.node_tree.nodes["Principled BSDF"]
     bs.inputs["Base Color"].default_value = tint
-    bs.inputs["Roughness"].default_value = dict(metal=0.32, china=0.25, screen=0.19, oak=0.5).get(
-        key, 0.79
-    )
-    if key == "metal":
+    bs.inputs["Roughness"].default_value = dict(
+        brass=0.29, metal=0.32, china=0.25, screen=0.19, oak=0.5
+    ).get(key, 0.79)
+    if key in ("brass", "metal"):
         bs.inputs["Metallic"].default_value = 0.64
     if key == "lamp":
         bs.inputs["Emission Color"].default_value = tint
@@ -1191,25 +1191,301 @@ grid(
 )
 
 space("Hall")
-group("Boot rack")
-obstacle(3.428, 6.731, 0.314, 0.737, 0.52)
-for z in (6.408, 7.043):
-    for x in (3.341, 3.55):
-        box("Leg", x, 0.255, z, 0.032, 0.501, 0.039, trim)
-for y in (0.09, 0.274, 0.509):
-    box("Shelf", 3.44, y, 6.73, 0.324, 0.029, 0.748, oak)
-for z in (6.503, 6.649, 6.826, 6.943):
-    pillow("Slipper", 3.46, 0.161, z, 0.263, 0.095, 0.109, "tweed 43382f", (0.0, 0.15, 0.0))
-box("Key dish", 3.44, 0.541, 6.694, 0.178, 0.031, 0.257, china, 0.013)
-for t in (0, 0.56):
-    box("Key", 3.46, 0.563, 6.73, 0.064, 0.01, 0.018, brass, 0.002, (0, t, 0))
-box("Hook rail", 3.311, 1.685, 6.72, 0.049, 0.098, 0.678, oak)
+group("Entry door • joinery")
+# The structural slab sits at 7.261. Build up the face just like a mortised
+# four-panel door. Separate rails and stiles let the grain follow each board.
+face_z = 7.232
+walnut = "oak 74442b"
+bead = "oak 94603b"
+burnished = "brass c99654"
+aged = "brass 8c6030"
+high = "brass ecc27d"
+patina = "brass 503822"
+
+
+def board(name, x, y, w, h, mat):
+    obj = box(name, x, y, face_z + 0.015, w, h, 0.030, mat, 0.002)
+    for uv in obj.data.uv_layers.active.data:
+        a, b = uv.uv
+        if w > h:
+            a, b = b, a
+        uv.uv = (a * 1.9 + x * 1.2, b * 0.94 + y * 0.67)
+
+
+for side in [-1, 1]:
+    board("Lock stile" if side < 0 else "Hinge stile", 3.93 + 0.425 * side, 1.04, 0.151, 2.044, walnut)
+for y, h in [(0.112, 0.188), (0.941, 0.264), (1.989, 0.146)]:
+    board("Cross rail", 3.93, y, 0.699, h, "oak 78472d")
+for low, high_y in [(0.206, 0.809), (1.073, 1.916)]:
+    board("Centre stile", 3.93, (low + high_y) / 2, 0.094, high_y - low, walnut)
+
+
+def raised_panel(x0, x1, y0, y1):
+    # Each loop is shared at the four mitres. The panel steps down into a
+    # dark quirk, then slopes up to the central field below the rail face.
+    outline = [
+        (-0.003, 0.026),
+        (-0.003, -0.001),
+        (0.001, -0.005),
+        (0.008, -0.005),
+        (0.011, -0.002),
+        (0.012, 0.002),
+        (0.019, 0.006),
+        (0.023, 0.012),
+        (0.024, 0.019),
+        (0.032, 0.019),
+        (0.052, 0.007),
+        (0.055, 0.006),
+        (0.066, 0.006),
+    ]
+    points = []
+    polygons = []
+    uv = []
+    for i, (inset, dz) in enumerate(outline):
+        for k, (x, y) in enumerate(
+            (
+                (x0 + inset, y0 + inset),
+                (x1 - inset, y0 + inset),
+                (x1 - inset, y1 - inset),
+                (x0 + inset, y1 - inset),
+            )
+        ):
+            points.append((x, y, face_z + dz))
+            uv.append((x * 1.62, y * 0.68))
+            if i:
+                a, b = 4 * i + k, 4 * i + (k + 1) % 4
+                polygons.append((a - 4, b - 4, b, a))
+    polygons.extend([(3, 2, 1, 0), tuple(range(len(points) - 4, len(points)))])
+    obj = mesh("Fielded oak panel", (0, 0, 0), points, polygons, walnut, uv=uv, closed=True)
+    for mat in [bead, dark, "oak 805037"]:
+        obj.data.materials.append(finish(mat))
+    for f in obj.data.polygons:
+        ring = f.index // 4
+        f.material_index = 1 if ring in (1, 2, 3, 5) else 2 if ring in (7, 8) else 3 if ring >= 9 else 0
+
+
+for lo, hi in [(3.5805, 3.883), (3.977, 4.2795)]:
+    for bottom, top in [(0.206, 0.809), (1.073, 1.916)]:
+        raised_panel(lo, hi, bottom, top)
+
+
+# All faces of the hardware are closed. The lathe's local Y axis points
+# towards the viewer after rotation. Rounded ends replace open cylinder cuts.
+def boss(name, x, y, z, r, d, mat, side=-1, n=24):
+    return lathe(
+        name,
+        x,
+        y,
+        z,
+        [
+            (0, r * 0.93),
+            (0.14 * d, r),
+            (0.70 * d, r),
+            (0.94 * d, 0.94 * r),
+            (d, 0.82 * r),
+            (d, 0.60 * r),
+        ],
+        mat,
+        n,
+        (side * pi / 2, 0, 0),
+    )
+
+
+def screw(x, y, z, side=-1, angle=0.4):
+    boss("Slotted screw", x, y, z, 0.0039, 0.00135, high, side, 12)
+    box("Screw slot", x, y, z + side * 0.00143, 0.0057, 0.00089, 0.00042, patina, 0, (0, 0, angle))
+
+
+def lever(x, y, z, side, way):
+    # A turned neck, convex elbow and gently downturned, oval return.
+    boss("Backplate collar", x, y, z, 0.031, 0.005, aged, side)
+    boss("Polished rose", x, y, z + side * 0.004, 0.026, 0.007, burnished, side)
+    boss("Spindle seat", x, y, z + side * 0.010, 0.019, 0.004, patina, side)
+    lathe(
+        "Spindle",
+        x,
+        y,
+        z + side * 0.012,
+        [
+            (0, 0.016),
+            (0.004, 0.017),
+            (0.006, 0.015),
+            (0.015, 0.012),
+            (0.034, 0.012),
+            (0.036, 0.014),
+            (0.052, 0.014),
+            (0.056, 0.010),
+        ],
+        burnished,
+        20,
+        (side * pi / 2, 0, 0),
+    )
+    # Cross-sections progress outwards along the arm, closing with a rounded cap.
+    rings = [
+        (-0.014, 0.005, 0, 0),
+        (-0.012, 0.010, 0, 0),
+        (-0.007, 0.014, 0, 0),
+        (0.0, 0.015, 0, 0),
+        (0.013, 0.014, 0, 0),
+        (0.027, 0.0105, 0.0005, 0),
+        (0.045, 0.010, 0.002, 0),
+        (0.075, 0.011, 0.004, 0),
+        (0.111, 0.014, 0.001, 0.001),
+        (0.128, 0.014, -0.002, 0.003),
+        (0.137, 0.012, -0.005, 0.006),
+        (0.143, 0.009, -0.007, 0.009),
+        (0.146, 0.005, -0.008, 0.011),
+        (0.147, 0.002, -0.008, 0.012),
+    ]
+    vs, fs = [], []
+    n = 20
+    for i, (dx, r, dy, inset) in enumerate(rings):
+        for k in range(n):
+            t = tau * k / n
+            vs.append((dx * way, dy + r * cos(t), side * (0.060 - inset + r * 0.86 * sin(t))))
+            if i:
+                a, b = i * n + k, i * n + (k + 1) % n
+                fs.append((a - n, b - n, b, a))
+    fs.extend([tuple(reversed(range(n))), tuple(range(len(vs) - n, len(vs)))])
+    mesh("Lever grip", (x, y, z), vs, fs, burnished, closed=True, smooth=True)
+    for dx in (0.023, 0.027):
+        lathe(
+            "Knurled band",
+            x + dx * way,
+            y + 0.0005,
+            z + side * 0.06,
+            [(-0.0013, 0.0108), (0, 0.012), (0.0013, 0.0108)],
+            aged,
+            16,
+            (0, 0, pi / 2),
+            0.9,
+        )
+
+
+def hinges(x, z):
+    for y in (0.241, 1.053, 1.855):
+        for i in (-1, 0, 1):
+            cyl("Hinge barrel", x, y + i * 0.036, z, 0.009, 0.035, burnished if i else aged, 12)
+        for h in (-0.055, 0.055):
+            cyl("Hinge pin", x, y + h, z, 0.0105, 0.004, burnished, 12)
+
+
+group("Entry door • lockset")
+x = 3.51
+box("Escutcheon bed", x, 0.995, 7.230, 0.083, 0.205, 0.008, patina, 0.003)
+box("Lever plate", x, 0.995, 7.226, 0.076, 0.198, 0.009, burnished, 0.004)
+box("Escutcheon reveal", x, 0.995, 7.221, 0.062, 0.181, 0.003, aged, 0.001)
+lever(x, 1.027, 7.220, -1, 1)
+for dx in (-0.024, 0.024):
+    for dy in (-0.081, 0.081):
+        screw(x + dx, 0.995 + dy, 7.2195, angle=(dx + dy) * 14)
+boss("Key cylinder", x, 0.953, 7.219, 0.016, 0.004, high)
+boss("Keyway", x, 0.957, 7.215, 0.004, 0.001, rubber, n=16)
+box("Key slot", x, 0.950, 7.214, 0.004, 0.012, 0.002, rubber, 0.0008)
+boss("Deadbolt rim", x, 1.196, 7.232, 0.044, 0.007, aged)
+boss("Deadbolt face", x, 1.196, 7.227, 0.040, 0.013, burnished)
+boss("Turn recess", x, 1.196, 7.215, 0.019, 0.004, patina)
+boss("Thumb spindle", x, 1.196, 7.213, 0.014, 0.013, burnished)
+box("Thumb turn", x, 1.196, 7.194, 0.053, 0.016, 0.025, high, 0.007, (0, 0, -0.12))
+for dx in [-0.029, 0.029]:
+    screw(x + dx, 1.196, 7.214, angle=dx * 21)
+hinges(4.434, 7.222)
+group("Entry door • viewer and letter plate")
+boss("Viewer flange", 3.93, 1.538, 7.232, 0.024, 0.004, aged)
+boss("Viewer rim", 3.93, 1.538, 7.23, 0.020, 0.008, high)
+boss("Recessed optic", 3.93, 1.538, 7.222, 0.0143, 0.002, rubber)
+boss("Glass lens", 3.93, 1.538, 7.221, 0.009, 0.003, "screen 20302e")
+box("Letter plate shadow", 3.93, 0.922, 7.230, 0.338, 0.109, 0.009, patina, 0.004)
+box("Letter plate frame", 3.93, 0.922, 7.224, 0.333, 0.103, 0.012, burnished, 0.005)
+box("Letter slot", 3.93, 0.922, 7.217, 0.287, 0.072, 0.005, rubber, 0.002)
+box("Flap", 3.93, 0.922, 7.213, 0.276, 0.062, 0.009, aged, 0.004)
+box("Flap face", 3.93, 0.923, 7.208, 0.266, 0.052, 0.005, burnished, 0.002)
+cyl("Flap pivot", 3.93, 0.956, 7.206, 0.007, 0.289, high, 16, (0, 0, pi / 2))
+for dx in [-0.153, 0.153]:
+    screw(3.93 + dx, 0.922, 7.218, angle=0.9)
+
+group("Entry door • chain guard")
+box("Chain keeper", 3.413, 1.389, 7.154, 0.043, 0.094, 0.021, aged, 0.005)
+for y in (1.355, 1.423):
+    screw(3.413, y, 7.143)
+box("Keeper lug", 3.413, 1.389, 7.131, 0.019, 0.018, 0.032, burnished, 0.005)
+box("Chain plate", 3.56, 1.401, 7.226, 0.196, 0.054, 0.015, burnished, 0.006)
+box("Slide groove", 3.557, 1.401, 7.218, 0.151, 0.009, 0.006, patina, 0.002)
+boss("Slide opening", 3.626, 1.401, 7.218, 0.011, 0.004, patina)
+for dx in (-0.085, 0.085):
+    screw(3.56 + dx, 1.415, 7.218)
+    screw(3.56 + dx, 1.387, 7.218)
+boss("Chain stud", 3.492, 1.401, 7.218, 0.010, 0.025, aged)
+
+
+# Short interlocked oval links hanging in a U between the keeper and stud.
+def chain(t):
+    return Vector(
+        (
+            3.413 + 0.079 * t,
+            1.389 + 0.012 * t - 0.074 * 4 * t * (1 - t),
+            7.115 + 0.077 * t - 0.027 * sin(pi * t),
+        )
+    )
+
+
+points = [chain(i / 160) for i in range(161)]
+path = [points[0]]
+for a, b in zip(points, points[1:]):
+    if (b - path[-1]).length > 0.012:
+        path.append(b)
+for i, p in enumerate(path):
+    aim = (path[min(i + 1, len(path) - 1)] - path[max(i - 1, 0)]).normalized()
+    up = aim.cross(Vector((-0.7, 0, 0.7))).normalized()
+    if i % 2:
+        up = up.cross(aim)
+    ring = [p + aim * 0.009 * cos(k * tau / 14) + up * 0.005 * sin(k * tau / 14) for k in range(15)]
+    pipe("Brass link", ring, 0.00168, burnished, 6)
+
+group("Key shelf and hooks")
+# Keep every piece within the strip between the side wall and the door lining.
+box("Key ledge", 3.321, 0.994, 6.677, 0.119, 0.027, 0.488, oak, 0.006)
+box("Backboard", 3.275, 1.034, 6.677, 0.026, 0.124, 0.489, trim, 0.005)
+for z in (6.481, 6.873):
+    box("Bracket", 3.306, 0.954, z, 0.072, 0.061, 0.027, trim, 0.006)
+for z, t in [(6.597, 0.5), (6.643, -0.23)]:
+    box("Key", 3.332, 1.011, z, 0.062, 0.005, 0.013, brass, 0.002, (0, t, 0))
+box("Hook rail", 3.285, 1.685, 6.72, 0.049, 0.098, 0.678, oak)
 for i in range(4):
     z = 6.46 + i * 0.164
-    pipe("Hook", [(3.33, 1.68, z), (3.403, 1.63, z), (3.452, 1.672, z)], 0.009, brass)
-box("Welcome mat", 3.978, 0.009, 6.696, 0.77, 0.018, 0.553, "tweed 756141")
+    pipe("Hook", [(3.302, 1.68, z), (3.365, 1.63, z), (3.378, 1.672, z)], 0.006, brass)
+
+box("Welcome mat", 3.930, 0.009, 6.696, 0.77, 0.018, 0.553, "tweed 756141")
 for i in range(9):
-    box("Ridge", 3.978, 0.02, 6.465 + i * 0.054, 0.703, 0.006, 0.014, "tweed 443523", 0)
+    box("Ridge", 3.930, 0.02, 6.465 + i * 0.054, 0.703, 0.006, 0.014, "tweed 443523", 0)
+
+
+for room_name, leaf, sign, strike in [
+    ("Bedroom", "BedroomDoor", 1, 3.063),
+    ("Washroom", "BathDoor", -1, 6.177),
+]:
+    room = bpy.data.collections[room_name]
+    group(room_name + " • hardware")
+    # Use the measured leaf rather than an independent handle position.
+    bounds = bpy.data.objects[leaf].bound_box
+    centre = -sum(b[1] for b in bounds) / 8
+    pivot = min(b[0] for b in bounds)
+    handle_x = max(b[0] for b in bounds) - 0.066
+    hinges(pivot, centre + sign * 0.025)
+    for y in (0.241, 1.053, 1.855):
+        box("Hinge leaf", pivot + 0.008, y, centre + sign * 0.023, 0.081, 0.092, 0.004, aged, 0.0015)
+    box("Latch keep", 4.782, 1.051, strike + sign * 0.002, 0.071, 0.152, 0.005, aged, 0.002)
+    box("Strike opening", 4.773, 1.051, strike + sign * 0.005, 0.023, 0.041, 0.002, rubber, 0.001)
+    for h in (0.993, 1.109):
+        screw(4.78, h, strike + sign * 0.0045, sign)
+    for side in (-1, 1):
+        box("Latch plate", handle_x, 1.018, centre + side * 0.027, 0.068, 0.181, 0.012, aged, 0.005)
+        box("Latch face", handle_x, 1.018, centre + side * 0.033, 0.061, 0.175, 0.004, burnished, 0.002)
+        lever(handle_x, 1.051, centre + side * 0.035, side, -1)
+        boss("Lock barrel", handle_x, 0.984, centre + side * 0.035, 0.014, 0.003, aged, side)
+        box("Key slot", handle_x, 0.984, centre + side * 0.038, 0.004, 0.015, 0.002, rubber, 0.001)
+        for y in (0.942, 1.093):
+            screw(handle_x, y, centre + side * 0.035, side)
 
 # Keep the source file in metres and preserve the shell's removable ceiling.
 bpy.context.view_layer.update()

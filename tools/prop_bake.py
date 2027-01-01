@@ -4,7 +4,7 @@ import json
 import numpy as np
 
 
-def tessellate(tris):
+def tessellate(tris, door=False):
     # Long, sparsely sampled panels need additional light samples. Preserve UVs,
     # normals and winding by bisecting the longest edge with linear interpolation.
     chunks = []
@@ -14,6 +14,14 @@ def tessellate(tris):
         k = d2.argmax(axis=1)
         area = np.linalg.norm(np.cross(edge[:, 0], edge[:, 1]), axis=1)
         limit = np.where(area < 0.001, 0.62, 0.135)
+        if door:
+            # Keep narrow letter-plate and lock shadows local to their fittings.
+            x, y, _ = tris[:, :, :3].mean(axis=1).T
+            front = tris[:, :, 5].mean(axis=1) < -0.65
+            hardware = ((x < 3.63) & (y > 0.79) & (y < 1.51)) | (
+                (abs(x - 3.93) < 0.24) & (abs(y - 0.92) < 0.13)
+            )
+            limit = np.where(front & hardware & (area > 0.00018), 0.043, limit)
         large = d2.max(axis=1) > limit**2
         chunks.append(tris[~large])
         a = tris[large]
@@ -46,7 +54,7 @@ class Props:
         for name, arr in batch.items():
             if not len(arr):
                 continue
-            flat = tessellate(arr)
+            flat = tessellate(arr, name == "Hall_oak")
             points, indices = np.unique(np.round(flat.reshape(-1, 11), 6), axis=0, return_inverse=True)
             norms = points[:, 3:6]
             norms /= np.maximum(np.linalg.norm(norms, axis=1, keepdims=True), 1e-8)

@@ -26,7 +26,6 @@ repeat = dict(
     concrete=3.0,
     iron=0.65,
     paper=2.55,
-    glass=1.8,
 )
 # Hex is the nominal diffuse colour before the illumination pass.
 plaster = "plaster bdae92"
@@ -45,7 +44,7 @@ h = 2.58
 def face(o, u, v, paint, shadow=True):
     mat, tint = paint.split()
     f = [o, u, v, tint, None, shadow]
-    if mat not in ("facade", "glow", "glass", "frost"):
+    if mat not in ("facade", "glow", "frost"):
         facets.append(f)
     geometry[part][mat].append(f)
 
@@ -57,7 +56,9 @@ def block(p, size, paint, solid=False, shadow=True):
     for i in range(3):
         a, b, c = np.roll(np.eye(3) * s, -i, axis=0)
         # Keep the wood grain along the longer side of mouldings.
-        if (paint.startswith("oak") or paint.startswith("iron")) and b.dot(b) < c.dot(c):
+        # The finer oak grain on the doors runs along the V texture axis.
+        along_v = part in ("Casings", "Lintels", "BedroomDoor", "BathDoor")
+        if (paint.startswith("oak") or paint.startswith("iron")) and (b.dot(b) < c.dot(c)) != along_v:
             b, c = c, -b
         for sign in (-1, 1):
             face(p + (a * sign - b * sign - c) * 0.5, b * sign, c, paint, shadow)
@@ -126,21 +127,64 @@ def lintel(axis, a, b, z, low=2.09):
         bar(axis, a, b, z + sign * 0.081, h - 0.087, h - 0.068, 0.024, plaster)
 
 
-def frame(axis, a, b, z, head=2.09):
+def frame(axis, a, b, z, head=2.09, entrance=False):
     global part
     lintel(axis, a, b, z, head)
-    part = "Casings"
-    for s in (-1, 1):
-        for e in (a, b):
-            bar(axis, e - 0.049, e + 0.049, z + s * 0.083, 0, head, 0.029, wood)
-            bar(axis, e - 0.032, e + 0.032, z + s * 0.101, 0, head, 0.012, edge)
-        part = "Lintels"
-        bar(axis, a - 0.053, b + 0.053, z + s * 0.087, head - 0.02, head + 0.077, 0.04, wood)
+    # Lining and stops run continuously into the head, leaving a shadow gap
+    # around the closed slab. The planted casings cover the ends of the skirting.
+    sides = (-1,) if entrance else (-1, 1)
+    for e, inward in ((a, 1), (b, -1)):
         part = "Casings"
-    for e in (a, b):
-        bar(axis, e - 0.012, e + 0.012, z, 0, head, 0.16, edge)
-    bar(axis, a, b, z, 0.001, 0.011, 0.127, metal)
-    bar(axis, a, b, z, 0.011, 0.013, 0.094, wood)
+        centre = e + inward * 0.011
+        bar(axis, centre - 0.012, centre + 0.012, z, 0, head - 0.023, 0.154, wood, True)
+        if entrance:
+            bar(axis, e - 0.019, e + 0.019, z + 0.054, 0, head - 0.022, 0.036, edge)
+        elif axis and z == 4.74:
+            bar(axis, e - 0.034, e + 0.034, z - 0.017, 0.012, head - 0.022, 0.026, wood)
+    part = "Lintels"
+    bar(axis, a, b, z, head - 0.023, head, 0.154, wood)
+    if axis and z == 4.74:
+        bar(axis, a + 0.034, b - 0.034, z - 0.017, head - 0.034, head - 0.023, 0.026, wood)
+    for s in sides:
+        # Keep the trim proud of the bathroom's tile wainscot.
+        tile = axis and z == 4.74 and a > 5 and s > 0
+        depth = 0.121 if tile else 0.097
+        outer = "oak 78563a"
+        for e, inward in ((a, 1), (b, -1)):
+
+            def run(lo, hi, back, front, y0, y1, finish):
+                x1, x2 = sorted((e - inward * lo, e - inward * hi))
+                bar(axis, x1, x2, z + s * (back + front) / 2, y0, y1, front - back, finish)
+
+            part = "Casings"
+            run(-0.017, 0.069, 0.068, depth, 0.145, head - 0.015, wood)
+            run(-0.016, -0.004, depth, depth + 0.008, 0.145, head - 0.015, outer)
+            run(0.044, 0.069, depth, depth + 0.009, 0.145, head - 0.015, edge)
+            run(0.048, 0.064, depth + 0.009, depth + 0.016, 0.145, head - 0.015, outer)
+            run(-0.019, 0.074, 0.068, depth + 0.017, 0, 0.139, wood)
+            run(-0.019, 0.074, 0.068, depth + 0.019, 0.139, 0.148, outer)
+        part = "Lintels"
+        for lo, hi, back, front, finish in [
+            (-0.015, 0.063, 0.068, depth, wood),
+            (-0.015, -0.003, depth, depth + 0.008, outer),
+            (0.040, 0.063, depth, depth + 0.008, edge),
+            (0.045, 0.060, depth + 0.008, depth + 0.016, outer),
+        ]:
+            bar(
+                axis,
+                a - 0.069,
+                b + 0.069,
+                z + s * (back + front) / 2,
+                head + lo,
+                head + hi,
+                front - back,
+                finish,
+            )
+    part = "Casings"
+    bar(axis, a + 0.022, b - 0.022, z, 0.001, 0.009, 0.15, edge)
+    bar(axis, a + 0.022, b - 0.022, z, 0.009, 0.012, 0.128, wood)
+    for dz in (-0.057, 0.057):
+        bar(axis, a + 0.022, b - 0.022, z + dz, 0.012, 0.014, 0.009, brass)
 
 
 # The kitchen and hall form a circuit. The bedroom's north wall is uninterrupted.
@@ -164,7 +208,7 @@ frame(0, 0.58, 1.62, 4.24)
 frame(1, 5.16, 6.2, 3.19)
 frame(1, 5.16, 6.2, 4.74)
 frame(1, 3.04, 4.08, 4.74)
-frame(0, 3.40, 4.46, 7.27)
+frame(0, 3.40, 4.46, 7.27, entrance=True)
 # Bath dado, aged enamel border, sealed floor and vent.
 part = "Bathroom"
 for axis, a, b, z, side in [
@@ -236,45 +280,23 @@ for i in range(3):
     block((4.554, 1.315, 6.677 + i * 0.043), (0.025, 0.038, 0.031), cream, shadow=False)
 block((4.559, 1.377, 6.75), (0.015, 0.011, 0.018), "enamel 66362a")
 tube((4.65, 2.07, 6.725), 1, 1.015, 0.009, cream)
-# Peephole and door furniture on the locked front door.
-block((3.93, 1.035, 7.266), (1.025, 2.07, 0.065), "oak 603d29", True)
-for a, b in ((0.16, 0.74), (0.9, 1.88)):
-    for x in (3.55, 4.31):
-        block((x, (a + b) / 2, 7.224), (0.026, b - a, 0.024), wood)
-    for y in (a, b):
-        block((3.93, y, 7.224), (0.79, 0.026, 0.024), wood)
-block((3.55, 1.06, 7.209), (0.11, 0.335, 0.049), brass)
-for x, y, r in [(3.93, 1.54, 0.027), (3.55, 1.17, 0.04), (3.55, 0.98, 0.041)]:
-    tube((x, y, 7.183), 2, 0.107, r, brass)
-    block((x, y, 7.129), (r * 1.34, r * 1.34, 0.008), rubber)
-tube((3.62, 0.98, 7.115), 0, 0.193, 0.016, brass)
-block((3.716, 0.98, 7.115), (0.008, 0.025, 0.025), brass)
-# Mail slot with a narrow recessed flap.
-block((3.93, 0.56, 7.222), (0.335, 0.097, 0.028), edge)
-block((3.93, 0.56, 7.201), (0.318, 0.083, 0.017), brass)
-block((3.93, 0.558, 7.190), (0.282, 0.057, 0.007), rubber)
-block((3.93, 0.563, 7.184), (0.277, 0.047, 0.008), brass)
-tube((3.93, 0.592, 7.172), 0, 0.289, 0.01, brass)
+# Structural backing. The fielded joinery and closed hardware are Blender meshes.
+block((3.93, 1.039, 7.286), (1.002, 2.046, 0.050), "oak 523525")
+bodies[part].append([3.93, 1.039, 7.271, 1.002, 2.046, 0.080])
+# Keep the small perimeter reveal opaque, even at grazing angles.
+block((3.93, 1.045, 7.325), (1.061, 2.09, 0.019), rubber)
 # Two inward-swinging doors, modelled at their open rest angles.
-for name, z0 in [("BedroomDoor", 4.08 - 0.234), ("BathDoor", 5.16)]:
+for name, hinge_x, z0 in [("BedroomDoor", 4.836, 4.032), ("BathDoor", 4.86, 5.208)]:
     part = name
-    bar(0, 4.76, 5.76, z0 + 0.117, 0.021, 2.063, 0.045, "oak 70533e", True, False)
-    for y in (0.23, 1.01, 1.87):
-        tube((4.802, y, z0 + 0.087), 1, 0.095, 0.013, brass)
+    bar(0, hinge_x, hinge_x + 0.988, z0, 0.021, 2.063, 0.045, "oak 70533e", True, False)
     for s in (-1, 1):
-        # Lipped panels and a lever on a tarnished metal plate.
-        for x in (4.882, 5.64):
-            block((x, 1.04, z0 + 0.117 + s * 0.025), (0.022, 1.81, 0.009), wood, shadow=False)
+        for x in (hinge_x + 0.107, hinge_x + 0.854):
+            block((x, 1.04, z0 + s * 0.025), (0.022, 1.81, 0.009), wood, shadow=False)
         for y in (0.14, 0.804, 1.938):
-            block((5.26, y, z0 + 0.117 + s * 0.025), (0.765, 0.022, 0.009), wood, shadow=False)
-        block((5.68, 1.02, z0 + 0.117 + s * 0.032), (0.062, 0.188, 0.021), brass, shadow=False)
-        tube((5.68, 1.055, z0 + 0.117 + s * 0.066), 2, 0.063, 0.016, brass)
-        tube((5.618, 1.055, z0 + 0.117 + s * 0.097), 0, 0.145, 0.015, brass)
-        block((5.545, 1.055, z0 + 0.117 + s * 0.097), (0.012, 0.022, 0.022), edge, shadow=False)
-        block((5.68, 0.977, z0 + 0.117 + s * 0.044), (0.007, 0.018, 0.005), rubber, shadow=False)
+            block((hinge_x + 0.4805, y, z0 + s * 0.025), (0.747, 0.022, 0.009), wood, shadow=False)
 
 
-# Aluminium sliding door and east window. The glazing has a separate glass shader.
+# Both sets of opaque panes share an etched surface.
 def window(axis, a, b, z, sill, head):
     global part
     lintel(axis, a, b, z, head)
@@ -319,7 +341,7 @@ def window(axis, a, b, z, sill, head):
                 np.array([z + offset, sill + 0.109, left + 0.03]),
                 Z * (right - left - 0.06),
                 Y * (head - sill - 0.218),
-                "glass ffffff",
+                "frost ffffff",
             )
         else:
             face(

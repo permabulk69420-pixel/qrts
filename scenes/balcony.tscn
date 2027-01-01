@@ -28,60 +28,60 @@ size = Vector3(1.1, 2.85, 0.14)
 [sub_resource type="BoxShape3D" id="BoxShape3D_h5ofn"]
 size = Vector3(2.64, 2.5, 0.14)
 
-[node name="Balcony" type="Node3D" unique_id=268761857]
+[node name="Balcony" type="Node3D" unique_id=1820786202]
 
-[node name="Balcony" type="MeshInstance3D" parent="." unique_id=1712029711]
+[node name="Balcony" type="MeshInstance3D" parent="." unique_id=165005031]
 cast_shadow = 0
 mesh = ExtResource("1_6ngso")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Balcony" unique_id=1891121553]
+[node name="StaticBody3D" type="StaticBody3D" parent="Balcony" unique_id=744330137]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Balcony/StaticBody3D" unique_id=496585496]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Balcony/StaticBody3D" unique_id=263247414]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.34, -0.0845, -0.9)
 shape = SubResource("BoxShape3D_dl05h")
 
-[node name="CollisionShape3D2" type="CollisionShape3D" parent="Balcony/StaticBody3D" unique_id=949979711]
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="Balcony/StaticBody3D" unique_id=859902380]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.02, 0.525, -0.905)
 shape = SubResource("BoxShape3D_oiq0a")
 
-[node name="CollisionShape3D3" type="CollisionShape3D" parent="Balcony/StaticBody3D" unique_id=153880215]
+[node name="CollisionShape3D3" type="CollisionShape3D" parent="Balcony/StaticBody3D" unique_id=338514049]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.66, 0.525, -0.905)
 shape = SubResource("BoxShape3D_3qv0a")
 
-[node name="CollisionShape3D4" type="CollisionShape3D" parent="Balcony/StaticBody3D" unique_id=927079103]
+[node name="CollisionShape3D4" type="CollisionShape3D" parent="Balcony/StaticBody3D" unique_id=891384210]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.34, 0.73, -1.61)
 shape = SubResource("BoxShape3D_r30qh")
 
-[node name="Slider" type="MeshInstance3D" parent="." unique_id=2131134565]
+[node name="Slider" type="MeshInstance3D" parent="." unique_id=1504158733]
 cast_shadow = 0
 mesh = ExtResource("2_eydx6")
 
-[node name="BalconyReturn" type="MeshInstance3D" parent="." unique_id=176242568]
+[node name="BalconyReturn" type="MeshInstance3D" parent="." unique_id=772409570]
 cast_shadow = 0
 mesh = ExtResource("3_srgyy")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="BalconyReturn" unique_id=206441413]
+[node name="StaticBody3D" type="StaticBody3D" parent="BalconyReturn" unique_id=122633281]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="BalconyReturn/StaticBody3D" unique_id=1424820333]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="BalconyReturn/StaticBody3D" unique_id=1009457521]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.445, 1.425, -0.07)
 shape = SubResource("BoxShape3D_8u4yf")
 
-[node name="CollisionShape3D2" type="CollisionShape3D" parent="BalconyReturn/StaticBody3D" unique_id=1154731652]
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="BalconyReturn/StaticBody3D" unique_id=113931429]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.21, 1.425, -0.07)
 shape = SubResource("BoxShape3D_pbs5l")
 
-[node name="CollisionShape3D3" type="CollisionShape3D" parent="BalconyReturn/StaticBody3D" unique_id=98178874]
+[node name="CollisionShape3D3" type="CollisionShape3D" parent="BalconyReturn/StaticBody3D" unique_id=2086531074]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.34, 1.25, -0.07)
 shape = SubResource("BoxShape3D_h5ofn")
 
-[node name="Courtyard" type="MeshInstance3D" parent="." unique_id=173378674]
+[node name="Courtyard" type="MeshInstance3D" parent="." unique_id=2033576746]
 cast_shadow = 0
 mesh = ExtResource("4_i56gf")
 
-[node name="NorthCourt" type="MeshInstance3D" parent="." unique_id=21280838]
+[node name="NorthCourt" type="MeshInstance3D" parent="." unique_id=1942259672]
 cast_shadow = 0
 mesh = ExtResource("5_iuwhd")
 
-[node name="BalconySides" type="MeshInstance3D" parent="." unique_id=1842561440]
+[node name="BalconySides" type="MeshInstance3D" parent="." unique_id=1797065429]
 cast_shadow = 0
 mesh = ExtResource("6_qnn56")

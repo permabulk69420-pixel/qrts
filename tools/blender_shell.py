@@ -52,10 +52,6 @@ def material(key, rgb):
         mat.diffuse_color = (0.52, 0.56, 0.53, 1.0)
         bsdf.inputs["Base Color"].default_value = mat.diffuse_color
         bsdf.inputs["Roughness"].default_value = 0.78
-    elif key == "glass":
-        bsdf.inputs["Alpha"].default_value = 0.15
-        mat.diffuse_color = (0.38, 0.45, 0.44, 0.18)
-        mat.surface_render_method = "DITHERED"
     elif key == "glow":
         bsdf.inputs["Emission Color"].default_value = tint
         bsdf.inputs["Emission Strength"].default_value = 2.0

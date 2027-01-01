@@ -57,109 +57,100 @@ size = Vector3(0.476, 0.852, 0.816)
 [sub_resource type="BoxShape3D" id="BoxShape3D_1ntiv"]
 size = Vector3(1.08, 0.88, 0.573)
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_pg4pa"]
-size = Vector3(0.314, 0.52, 0.737)
+[node name="Furniture" type="Node3D" unique_id=366076635]
 
-[node name="Furniture" type="Node3D" unique_id=1911297500]
-
-[node name="LoungeProps" type="MeshInstance3D" parent="." unique_id=689295403]
+[node name="LoungeProps" type="MeshInstance3D" parent="." unique_id=1919395636]
 cast_shadow = 0
 mesh = ExtResource("1_k0xlv")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="LoungeProps" unique_id=133352558]
+[node name="StaticBody3D" type="StaticBody3D" parent="LoungeProps" unique_id=1916221945]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="LoungeProps/StaticBody3D" unique_id=1509367128]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="LoungeProps/StaticBody3D" unique_id=1754383919]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.54, 0.435, 2.02)
 shape = SubResource("BoxShape3D_oa2mr")
 
-[node name="CollisionShape3D2" type="CollisionShape3D" parent="LoungeProps/StaticBody3D" unique_id=1971369231]
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="LoungeProps/StaticBody3D" unique_id=871310620]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.52, 0.28, 0.43)
 shape = SubResource("BoxShape3D_ngo83")
 
-[node name="CollisionShape3D3" type="CollisionShape3D" parent="LoungeProps/StaticBody3D" unique_id=416164259]
+[node name="CollisionShape3D3" type="CollisionShape3D" parent="LoungeProps/StaticBody3D" unique_id=1968914611]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.85, 0.212, 2.105)
 shape = SubResource("BoxShape3D_bew5f")
 
-[node name="CollisionShape3D4" type="CollisionShape3D" parent="LoungeProps/StaticBody3D" unique_id=835829947]
+[node name="CollisionShape3D4" type="CollisionShape3D" parent="LoungeProps/StaticBody3D" unique_id=1248571055]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.265, 0.31, 1.74)
 shape = SubResource("BoxShape3D_kghvc")
 
-[node name="CollisionShape3D5" type="CollisionShape3D" parent="LoungeProps/StaticBody3D" unique_id=1744911751]
+[node name="CollisionShape3D5" type="CollisionShape3D" parent="LoungeProps/StaticBody3D" unique_id=740639333]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.462, 0.3855, 3.974)
 shape = SubResource("BoxShape3D_cl4yy")
 
-[node name="BedroomProps" type="MeshInstance3D" parent="." unique_id=228667829]
+[node name="BedroomProps" type="MeshInstance3D" parent="." unique_id=1028664173]
 cast_shadow = 0
 mesh = ExtResource("2_dh8sm")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="BedroomProps" unique_id=1487754924]
+[node name="StaticBody3D" type="StaticBody3D" parent="BedroomProps" unique_id=68548354]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="BedroomProps/StaticBody3D" unique_id=1612889258]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="BedroomProps/StaticBody3D" unique_id=974324308]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.426, 0.31, 1.199)
 shape = SubResource("BoxShape3D_lgncd")
 
-[node name="CollisionShape3D2" type="CollisionShape3D" parent="BedroomProps/StaticBody3D" unique_id=1519460853]
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="BedroomProps/StaticBody3D" unique_id=629870393]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.188, 0.295, 0.411)
 shape = SubResource("BoxShape3D_axdrx")
 
-[node name="CollisionShape3D3" type="CollisionShape3D" parent="BedroomProps/StaticBody3D" unique_id=256307087]
+[node name="CollisionShape3D3" type="CollisionShape3D" parent="BedroomProps/StaticBody3D" unique_id=1900828420]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.732, 0.295, 0.411)
 shape = SubResource("BoxShape3D_adld2")
 
-[node name="CollisionShape3D4" type="CollisionShape3D" parent="BedroomProps/StaticBody3D" unique_id=1501146398]
+[node name="CollisionShape3D4" type="CollisionShape3D" parent="BedroomProps/StaticBody3D" unique_id=822007240]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.211, 1.0375, 3.838)
 shape = SubResource("BoxShape3D_lvwb8")
 
-[node name="KitchenProps" type="MeshInstance3D" parent="." unique_id=1463389207]
+[node name="KitchenProps" type="MeshInstance3D" parent="." unique_id=1871880461]
 cast_shadow = 0
 mesh = ExtResource("3_upk6m")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="KitchenProps" unique_id=1309484309]
+[node name="StaticBody3D" type="StaticBody3D" parent="KitchenProps" unique_id=1964978793]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="KitchenProps/StaticBody3D" unique_id=431723772]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="KitchenProps/StaticBody3D" unique_id=1269972471]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.341, 0.465, 5.755)
 shape = SubResource("BoxShape3D_86qb4")
 
-[node name="CollisionShape3D2" type="CollisionShape3D" parent="KitchenProps/StaticBody3D" unique_id=339151502]
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="KitchenProps/StaticBody3D" unique_id=748785527]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.51, 0.455, 6.864)
 shape = SubResource("BoxShape3D_2854e")
 
-[node name="CollisionShape3D3" type="CollisionShape3D" parent="KitchenProps/StaticBody3D" unique_id=369120954]
+[node name="CollisionShape3D3" type="CollisionShape3D" parent="KitchenProps/StaticBody3D" unique_id=2104225615]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.739, 0.901, 6.783)
 shape = SubResource("BoxShape3D_1vehp")
 
-[node name="CollisionShape3D4" type="CollisionShape3D" parent="KitchenProps/StaticBody3D" unique_id=596395634]
+[node name="CollisionShape3D4" type="CollisionShape3D" parent="KitchenProps/StaticBody3D" unique_id=1297882740]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.63, 0.3815, 4.737)
 shape = SubResource("BoxShape3D_tbjfm")
 
-[node name="CollisionShape3D5" type="CollisionShape3D" parent="KitchenProps/StaticBody3D" unique_id=504352223]
+[node name="CollisionShape3D5" type="CollisionShape3D" parent="KitchenProps/StaticBody3D" unique_id=2061630263]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.976, 0.395, 4.824)
 shape = SubResource("BoxShape3D_4eyut")
 
-[node name="WashroomProps" type="MeshInstance3D" parent="." unique_id=1803072418]
+[node name="WashroomProps" type="MeshInstance3D" parent="." unique_id=268260075]
 cast_shadow = 0
 mesh = ExtResource("4_sugg3")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="WashroomProps" unique_id=1166893967]
+[node name="StaticBody3D" type="StaticBody3D" parent="WashroomProps" unique_id=2041896128]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="WashroomProps/StaticBody3D" unique_id=35132630]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="WashroomProps/StaticBody3D" unique_id=943788499]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.717, 0.285, 5.34)
 shape = SubResource("BoxShape3D_68vwh")
 
-[node name="CollisionShape3D2" type="CollisionShape3D" parent="WashroomProps/StaticBody3D" unique_id=1642169897]
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="WashroomProps/StaticBody3D" unique_id=99545102]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.659, 0.426, 4.799)
 shape = SubResource("BoxShape3D_e65tp")
 
-[node name="CollisionShape3D3" type="CollisionShape3D" parent="WashroomProps/StaticBody3D" unique_id=1907494640]
+[node name="CollisionShape3D3" type="CollisionShape3D" parent="WashroomProps/StaticBody3D" unique_id=999756683]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.066, 0.44, 6.835)
 shape = SubResource("BoxShape3D_1ntiv")
 
-[node name="HallProps" type="MeshInstance3D" parent="." unique_id=2055790087]
+[node name="HallProps" type="MeshInstance3D" parent="." unique_id=1482019582]
 cast_shadow = 0
 mesh = ExtResource("5_161hf")
-
-[node name="StaticBody3D" type="StaticBody3D" parent="HallProps" unique_id=184497381]
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="HallProps/StaticBody3D" unique_id=1288434170]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.428, 0.26, 6.731)
-shape = SubResource("BoxShape3D_pg4pa")

@@ -1,6 +1,7 @@
 """Read evaluated Blender meshes and UVs. Keeps the .blend fully editable."""
 
 import bpy
+import bmesh
 import numpy as np
 from collections import defaultdict
 import sys, json
@@ -29,6 +30,17 @@ for room in bpy.data.collections["Furniture"].children:
             continue
         evaluated = source.evaluated_get(deps)
         m = evaluated.to_mesh()
+        if m.materials[0].get("finish") == "brass":
+            # These parts are backface-culled in the game. Reject holes,
+            # inconsistent winding and inside-out solids before baking.
+            solid = bmesh.new()
+            solid.from_mesh(m)
+            if (
+                any(not e.is_manifold or not e.is_contiguous for e in solid.edges)
+                or solid.calc_volume(signed=True) <= 0
+            ):
+                raise ValueError(f"Check closed hardware and outward normals on {source.name}")
+            solid.free()
         m.calc_loop_triangles()
         matrix = np.asarray(evaluated.matrix_world, dtype=np.float32)[[0, 2, 1], :]
         matrix[2] *= -1
@@ -39,6 +51,8 @@ for room in bpy.data.collections["Furniture"].children:
         uv = read(m.uv_layers.active.data, "uv", 2)
         uv[:, 1] = 1 - uv[:, 1]
         triangles = read(m.loop_triangles, "loops", 3, np.int32)
+        if np.linalg.det(matrix[:, :3]) < 0:
+            triangles = triangles[:, [0, 2, 1]]
         indices = read(m.loop_triangles, "material_index", 1, np.int32).ravel()
         for index, mat in enumerate(m.materials):
             if source.name.startswith(

@@ -10,7 +10,7 @@ func _init() -> void:
         save_mesh(part)
     save_furniture(OS.get_cmdline_user_args()[0].get_base_dir())
     save_room("Apartment", ["Floor","Ceiling","Walls","Trim","Casings","Lintels","Bathroom","Kitchen",
-        "Entry","BedroomDoor","BathDoor","Electrics","Slider","Glazing","Courtyard"])
+        "Entry","BedroomDoor","BathDoor","Electrics","Slider","Glazing"])
     save_room("Balcony", ["Balcony","Slider","BalconyReturn","Courtyard","NorthCourt","BalconySides"])
     quit()
 
@@ -18,9 +18,9 @@ func material(key: String) -> Material:
     if surfaces.has(key):
         return surfaces[key]
     var mat := ShaderMaterial.new()
-    if key in ["glass","facade","glow","frost"]:
+    if key in ["facade","glow","frost"]:
         mat.shader = load("res://materials/%s.gdshader" % key)
-        if key in ["glass","frost"]:
+        if key == "frost":
             mat.set_shader_parameter("patina",load("res://art/paper.jpg"))
         if key == "facade":
             mat.set_shader_parameter("weather",load("res://art/plaster.jpg"))
@@ -119,6 +119,13 @@ func finish(key: String) -> ShaderMaterial:
     if surfaces.has(id):
         return surfaces[id]
     var mat := ShaderMaterial.new()
+    if key == "brass":
+        mat.shader = load("res://materials/brass.gdshader")
+        mat.set_shader_parameter("patina",load("res://art/iron.jpg"))
+        mat.resource_name = id
+        assert_save(mat,"res://materials/%s.tres" % id)
+        surfaces[id] = mat
+        return mat
     mat.shader = load("res://materials/props.gdshader")
     var src := key if key in ["oak","tweed","linen","plaid","prints"] else "enamel"
     mat.set_shader_parameter("finish",load("res://art/%s.jpg" % src))
@@ -154,7 +161,7 @@ func save_furniture(path: String) -> void:
             mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,a)
             mesh.surface_set_material(mesh.get_surface_count()-1,finish(entry[0]))
         assert_save(mesh,"res://geometry/%s.res" % key)
-        parts[key] = [null,manifest[1][room]]
+        parts[key] = [null,manifest[1].get(room, [])]
     assert(file.get_position()==file.get_length())
     save_room("Furniture",room_names)
 

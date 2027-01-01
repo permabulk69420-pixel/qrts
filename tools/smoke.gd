@@ -23,6 +23,25 @@ func route(points: Array[Vector2], clear: bool) -> void:
         var blocked: bool = game.walker.test_move(start,move)
         check(blocked != clear, "Unexpected collision state from %s to %s" % [a,b])
 
+func check_entry_and_window() -> void:
+    # Sweep the full 44 cm player capsule along both stiles and the centre.
+    for x in [3.66, 3.93, 4.20]:
+        route([Vector2(x,5.68), Vector2(x,6.99)],true)
+        route([Vector2(x,6.99), Vector2(x,7.45)],false)
+    route([Vector2(3.66,6.91),Vector2(4.2,6.91)],true)
+    check(not game.room.has_node("Courtyard"), "Exterior geometry behind frosted bedroom window")
+    var panels := 0
+    var glazing: Mesh = game.room.get_node("Glazing").mesh
+    for i in glazing.get_surface_count():
+        var mat := glazing.surface_get_material(i) as ShaderMaterial
+        if mat.resource_name == "frost":
+            var points: PackedVector3Array = glazing.surface_get_arrays(i)[Mesh.ARRAY_VERTEX]
+            for vertex in points:
+                if vertex.x > 8.2:
+                    panels += 1
+            check(not mat.shader.code.contains("ALPHA"), "Bedroom frost must be opaque")
+    check(panels == 8, "Both bedroom panes must be frosted")
+
 func check_rooms() -> void:
     game = load("res://scenes/walkthrough.tscn").instantiate()
     root.add_child(game)
@@ -32,6 +51,7 @@ func check_rooms() -> void:
     check(not game.facing_slider(),"Entry too far from slider")
     check(game.room.has_node("Furniture/LoungeProps"),"The furnishings are missing")
     check(not game.room.has_node("Balcony") and not game.room.has_node("NorthCourt"),"Unneeded exterior")
+    check_entry_and_window()
     route([Vector2(3.93,6.7), Vector2(3.93,3.55), Vector2(1.1,3.55),
         Vector2(1.1,5.73),Vector2(3.93,5.73),Vector2(6.5,5.73)],true)
     route([Vector2(3.35,3.55),Vector2(3.35,.88),Vector2(2.68,.88)],true)

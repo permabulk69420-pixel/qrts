@@ -27,6 +27,10 @@ func capture() -> void:
         ["13-vanity",Vector3(6.065,1.43,4.527),Vector3(6.183,1.222,6.98)],
         ["14-sofa",Vector3(3.29,1.26,1.049),Vector3(.635,.95,2.044)],
         ["15-tv",Vector3(2.152,1.173,2.20),Vector3(4.09,.945,1.695)],
+        ["16-front-door",Vector3(3.97,1.26,5.48),Vector3(3.93,1.098,7.23)],
+        ["17-hardware",Vector3(3.794,1.26,6.69),Vector3(3.621,1.116,7.217)],
+        ["18-bedroom-glass",Vector3(6.827,1.58,2.73),Vector3(8.19,1.457,2.094)],
+        ["19-doorways",Vector3(2.895,1.49,2.955),Vector3(4.24,1.16,4.04)],
         ["08-plan",Vector3(4.1,13,3.6),Vector3(4.1,0,3.6)],
         ["09-balcony",Vector3(.39,1.55,-.49),Vector3(3.25,1.22,-1.73)],
         ["10-return",Vector3(4.32,1.55,-1.34),Vector3(2.09,1.19,-.13)],
@@ -35,7 +39,7 @@ func capture() -> void:
         var plan: bool = shot[0] == "08-plan"
         if plan:
             root.size = Vector2i(root.size.y,root.size.y)
-            for part in ["Ceiling","Lintels","Courtyard"]:
+            for part in ["Ceiling","Lintels"]:
                 game.room.get_node(part).hide()
             camera.set_orthogonal(9.08,.035,80.)
             game.get_node("World").environment.background_color = Color("252627")
